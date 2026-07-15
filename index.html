@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="googlebot" content="noindex,nofollow">
+<title>KENGO パーソナルトレーニング｜あなた専属サポート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ KENGO TRAINING トンマナ：ディープネイビー×エナジーオレンジ×ミントティール / アスレチック上質 ============ */
+:root{
+  --navy:#22303C;
+  --navy-deep:#18232C;
+  --navy-soft:#4C5E6C;
+  --orange:#FF6A3C;       /* CTA energy orange */
+  --orange-mid:#FF854F;
+  --orange-soft:#FFC6A9;
+  --orange-bg:#FFF0E9;
+  --orange-wash:#FFF8F4;
+  --teal:#12B5A3;         /* accomplishment mint */
+  --teal-mid:#3FCBBB;
+  --teal-soft:#A7E7DE;
+  --gold:#D9A441;
+  --white:#ffffff;
+  --ink:#3A4650;
+  --ink-soft:#8A96A0;
+  --line:#E7EDF0;
+  --ok:#12B5A3;
+  --shadow:0 10px 30px rgba(34,48,60,.16);
+  --shadow-sm:0 4px 14px rgba(34,48,60,.10);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:"Noto Sans JP","游ゴシック体",YuGothic,-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;
+  color:var(--ink);
+  background:#DCE4E9;
+  background:linear-gradient(160deg,#E4ECF0 0%,#DCE6EA 50%,#E2E7EC 100%);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.7;
+  font-size:15px;
+}
+.cond{font-family:"Barlow Condensed","Oswald",sans-serif;}
+.osw{font-family:"Oswald",sans-serif;}
+
+/* ===== スマホ枠 ===== */
+.phone{
+  max-width:440px;margin:0 auto;min-height:100vh;position:relative;
+  background:var(--orange-wash);
+  box-shadow:0 0 60px rgba(24,35,44,.18);
+  overflow:hidden;
+}
+/* 光ブロブ背景 */
+.phone::before,.phone::after{content:"";position:fixed;z-index:0;pointer-events:none;filter:blur(46px);opacity:.5;}
+.phone::before{width:280px;height:280px;left:-90px;top:60px;background:radial-gradient(circle,#FFC6A9,transparent 70%);}
+.phone::after{width:300px;height:300px;right:-110px;top:360px;background:radial-gradient(circle,#A7E7DE,transparent 70%);}
+
+/* ===== ヘッダー ===== */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  background:rgba(255,255,255,.85);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  padding:11px 18px 9px;display:flex;align-items:center;gap:11px;
+}
+.topbar .ava{width:38px;height:38px;border-radius:50%;object-fit:cover;
+  background:linear-gradient(135deg,var(--navy),var(--navy-soft));
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:11px;letter-spacing:.02em;
+  border:2px solid #fff;box-shadow:0 2px 8px rgba(34,48,60,.3);flex-shrink:0;overflow:hidden;}
+.topbar .tt{flex:1;min-width:0;}
+.topbar .tt .nm{font-weight:700;font-size:13.5px;color:var(--navy);display:flex;align-items:center;gap:4px;}
+.topbar .tt .nm .vf{width:14px;height:14px;background:var(--teal);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:8px;}
+.topbar .tt .sub{font-size:10px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.topbar .badge{font-size:9px;background:linear-gradient(135deg,var(--orange),var(--orange-mid));color:#fff;padding:3px 8px;border-radius:20px;font-weight:700;letter-spacing:.02em;white-space:nowrap;}
+
+/* ===== ビュー ===== */
+.views{position:relative;z-index:1;padding:0 0 92px;}
+.view{display:none;padding:16px 15px;animation:fade .35s ease;}
+.view.on{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+/* ===== カード共通 ===== */
+.card{background:var(--white);border-radius:22px;padding:18px 17px;box-shadow:var(--shadow-sm);margin-bottom:14px;position:relative;}
+.card.glow{box-shadow:var(--shadow);}
+.sec-ttl{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--navy);font-size:15px;margin:2px 0 12px;}
+.sec-ttl .ln{flex:1;height:1px;background:linear-gradient(90deg,var(--teal-soft),transparent);}
+.eyebrow{font-size:10.5px;letter-spacing:.14em;color:var(--orange);font-weight:700;}
+
+/* ===== ホーム：ヒーロー ===== */
+.hero{
+  border-radius:26px;overflow:hidden;position:relative;margin-bottom:16px;
+  background:linear-gradient(150deg,#25333F 0%,#31434F 55%,#1D2A34 100%);
+  padding:22px 18px 22px;box-shadow:var(--shadow);color:#fff;
+}
+.hero .rd{position:absolute;right:12px;top:6px;font-size:40px;font-weight:700;letter-spacing:.02em;font-family:"Oswald",sans-serif;
+  background:linear-gradient(120deg,#FF854F,#FFC6A9 55%,#A7E7DE);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.4;line-height:.9;}
+.hero .rd small{display:block;font-size:26px;text-align:right;}
+.hero .nut{display:inline-block;font-size:11px;color:var(--orange-soft);font-weight:700;border:1px solid rgba(255,198,169,.5);padding:2px 10px;border-radius:20px;background:rgba(255,255,255,.06);}
+.hero h1{font-size:19px;color:#fff;margin:11px 0 4px;font-weight:700;line-height:1.45;position:relative;z-index:1;}
+.hero .ul{color:var(--orange-mid);border-bottom:3px solid rgba(255,133,79,.6);padding-bottom:1px;}
+.hero .ok3{font-size:11.5px;color:var(--teal-soft);font-weight:700;position:relative;z-index:1;}
+
+/* トレーニング手帳 */
+.passport{background:linear-gradient(145deg,#fff 0%,#FFF3ED 100%);border:1.5px solid var(--orange-soft);border-radius:22px;padding:16px 16px 14px;box-shadow:var(--shadow-sm);margin-bottom:14px;position:relative;overflow:hidden;}
+.passport .stamp{position:absolute;right:-6px;top:-6px;width:74px;height:74px;border:2px dashed var(--orange-soft);border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--orange);font-size:9px;font-weight:700;transform:rotate(-12deg);opacity:.75;line-height:1.25;}
+.passport .ttl{font-size:12px;color:var(--gold);font-weight:700;letter-spacing:.06em;}
+.passport .nm{font-size:16px;font-weight:700;color:var(--navy);margin:1px 0 10px;}
+.pp-row{display:flex;gap:10px;}
+.pp-box{flex:1;background:#fff;border-radius:14px;padding:9px 6px;text-align:center;box-shadow:0 2px 8px rgba(34,48,60,.06);}
+.pp-box .k{font-size:9.5px;color:var(--ink-soft);}
+.pp-box .v{font-size:19px;font-weight:900;color:var(--navy);font-family:"Oswald",sans-serif;line-height:1.2;}
+.pp-box .v small{font-size:11px;font-weight:700;}
+.pp-box .v.orange{color:var(--orange);}
+.pp-box .v.teal{color:var(--teal);}
+.streak-flame{font-size:15px;}
+
+/* 今日のひとこと（ボイス付き） */
+.voice-card{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(135deg,#FFF6F1,#F1FAF8);border-radius:20px;padding:14px 14px;box-shadow:var(--shadow-sm);margin-bottom:14px;}
+.voice-card .rava{width:46px;height:46px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--navy),var(--navy-soft));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;border:2px solid #fff;box-shadow:0 2px 8px rgba(34,48,60,.25);}
+.voice-card .bd{flex:1;min-width:0;}
+.voice-card .bd .lb{font-size:11px;color:var(--orange);font-weight:700;}
+.voice-card .bd .msg{font-size:13px;color:var(--ink);margin:2px 0 8px;}
+.mini-player{display:flex;align-items:center;gap:9px;background:#fff;border-radius:30px;padding:6px 12px 6px 7px;box-shadow:0 2px 8px rgba(34,48,60,.08);cursor:pointer;}
+.mini-player .pbtn{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--orange-mid));display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;}
+.mini-player .wave{flex:1;height:20px;display:flex;align-items:center;gap:2px;overflow:hidden;}
+.mini-player .wave i{flex:1;background:var(--orange-soft);border-radius:2px;height:30%;transition:height .3s;}
+.mini-player.playing .wave i{animation:wv 1s ease-in-out infinite;}
+@keyframes wv{0%,100%{height:25%;}50%{height:95%;}}
+.mini-player .dur{font-size:10px;color:var(--ink-soft);}
+
+/* クイックアクション */
+.qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.qa{background:#fff;border-radius:18px;padding:14px 12px;text-align:center;box-shadow:var(--shadow-sm);cursor:pointer;border:1px solid transparent;transition:.2s;}
+.qa:active{transform:scale(.97);}
+.qa .ic{font-size:24px;}
+.qa .t{font-size:12px;font-weight:700;color:var(--navy);margin-top:5px;}
+.qa .s{font-size:10px;color:var(--ink-soft);}
+.qa.big{grid-column:1/3;background:linear-gradient(135deg,var(--orange),var(--orange-mid));color:#fff;box-shadow:var(--shadow);}
+.qa.big .t{color:#fff;font-size:14px;}
+.qa.big .s{color:rgba(255,255,255,.9);}
+
+/* 今日のチェック chips */
+.checks{display:flex;flex-wrap:wrap;gap:8px;}
+.chk{font-size:12px;padding:8px 13px;border-radius:30px;background:#fff;border:1.5px solid var(--line);color:var(--ink-soft);font-weight:500;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:5px;}
+.chk .ci{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--teal-soft);display:inline-flex;align-items:center;justify-content:center;font-size:9px;color:transparent;transition:.2s;}
+.chk.on{background:linear-gradient(135deg,#E9F8F5,#DCF3EE);border-color:var(--teal-soft);color:var(--teal);font-weight:700;}
+.chk.on .ci{background:var(--teal);border-color:var(--teal);color:#fff;}
+
+/* ミニグラフ */
+.graph-wrap{position:relative;}
+.goal-tag{position:absolute;right:6px;font-size:9px;color:var(--orange);font-weight:700;background:#fff;padding:1px 6px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+
+/* ===== トレ報告 ===== */
+.seg{display:flex;background:#F3E7E0;border-radius:30px;padding:4px;margin-bottom:14px;}
+.seg button{flex:1;border:none;background:transparent;padding:9px;border-radius:24px;font-weight:700;font-size:12.5px;color:var(--ink-soft);cursor:pointer;transition:.2s;font-family:inherit;}
+.seg button.on{background:#fff;color:var(--orange);box-shadow:0 2px 8px rgba(34,48,60,.14);}
+.field{margin-bottom:13px;}
+.field label{font-size:11.5px;font-weight:700;color:var(--navy);display:block;margin-bottom:5px;}
+.field label .req{color:var(--orange);font-size:10px;}
+.field input,.field textarea,.field select{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:11px 13px;font-size:14px;font-family:inherit;color:var(--ink);background:#fff;outline:none;transition:.2s;}
+.field input:focus,.field textarea:focus{border-color:var(--orange-soft);box-shadow:0 0 0 3px rgba(255,198,169,.25);}
+.field textarea{resize:vertical;min-height:96px;line-height:1.6;}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.mini-lb{font-size:10px;color:var(--ink-soft);margin-bottom:3px;display:block;}
+.togchips{display:flex;gap:7px;flex-wrap:wrap;}
+.tog{font-size:11.5px;padding:7px 12px;border-radius:20px;background:#fff;border:1.5px solid var(--line);color:var(--ink-soft);cursor:pointer;font-weight:500;transition:.2s;}
+.tog.on{background:linear-gradient(135deg,#FFF0E8,#FFE6D9);border-color:var(--orange-soft);color:var(--orange);font-weight:700;}
+.tog.tl.on{background:linear-gradient(135deg,#E9F8F5,#DCF3EE);border-color:var(--teal-soft);color:var(--teal);}
+.submit{width:100%;border:none;background:linear-gradient(135deg,var(--orange),var(--orange-mid));color:#fff;font-weight:700;font-size:15px;padding:15px;border-radius:30px;box-shadow:var(--shadow);cursor:pointer;font-family:inherit;letter-spacing:.03em;margin-top:4px;}
+.submit:active{transform:scale(.98);}
+.hint{font-size:10.5px;color:var(--ink-soft);margin-top:4px;line-height:1.5;}
+
+/* フィードバック チャット */
+.fb-thread{margin-top:4px;}
+.bubble-me{background:linear-gradient(135deg,var(--orange),var(--orange-mid));color:#fff;border-radius:18px 18px 6px 18px;padding:11px 14px;font-size:13px;margin:0 0 12px auto;max-width:85%;box-shadow:var(--shadow-sm);white-space:pre-wrap;}
+.fb-row{display:flex;gap:9px;margin-bottom:14px;animation:fade .4s ease;}
+.fb-row .rava{width:38px;height:38px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--navy),var(--navy-soft));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:11px;border:2px solid #fff;box-shadow:0 2px 6px rgba(34,48,60,.25);}
+.fb-bubble{background:#fff;border-radius:6px 18px 18px 18px;padding:13px 15px;font-size:13px;box-shadow:var(--shadow-sm);white-space:pre-wrap;line-height:1.75;flex:1;}
+.fb-bubble .hl{color:var(--orange);font-weight:700;}
+.fb-bubble .mv{color:var(--navy);font-weight:700;}
+.typing{display:flex;gap:4px;padding:4px 2px;}
+.typing i{width:7px;height:7px;background:var(--orange-soft);border-radius:50%;animation:tp 1.2s infinite;}
+.typing i:nth-child(2){animation-delay:.2s;}
+.typing i:nth-child(3){animation-delay:.4s;}
+@keyframes tp{0%,60%,100%{transform:translateY(0);opacity:.5;}30%{transform:translateY(-5px);opacity:1;}}
+
+/* ===== メニュー ===== */
+.method-intro{background:linear-gradient(150deg,#25333F,#31434F);color:#fff;border-radius:22px;padding:18px;text-align:center;margin-bottom:14px;box-shadow:var(--shadow-sm);}
+.method-intro .big{font-size:17px;font-weight:700;line-height:1.5;}
+.method-intro .tags{display:flex;justify-content:center;gap:8px;margin-top:8px;flex-wrap:wrap;}
+.method-intro .tags span{font-size:11px;color:var(--navy);font-weight:700;background:#fff;padding:3px 11px;border-radius:20px;}
+.acc{background:#fff;border-radius:18px;margin-bottom:11px;box-shadow:var(--shadow-sm);overflow:hidden;}
+.acc-h{padding:15px 16px;display:flex;align-items:center;gap:11px;cursor:pointer;}
+.acc-h .ic{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#FFEFE7,#EAF7F4);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.acc-h .tt{flex:1;font-weight:700;color:var(--navy);font-size:13.5px;}
+.acc-h .min{font-size:10px;color:var(--orange);font-weight:700;background:var(--orange-bg);padding:2px 8px;border-radius:12px;white-space:nowrap;}
+.acc-h .ar{color:var(--orange-soft);transition:.3s;}
+.acc.open .acc-h .ar{transform:rotate(180deg);}
+.acc-b{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+.acc.open .acc-b{max-height:1800px;}
+.acc-b .inner{padding:0 16px 16px;font-size:12.5px;color:var(--ink);line-height:1.85;}
+.acc-b .inner ol{margin:6px 0;padding-left:20px;}
+.acc-b .inner ul{margin:6px 0;padding-left:18px;}
+.acc-b .inner li{margin-bottom:5px;}
+.acc-b .inner .step{display:flex;gap:9px;padding:7px 0;border-bottom:1px dashed var(--line);align-items:baseline;}
+.acc-b .inner .step .n{width:22px;height:22px;flex-shrink:0;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:"Oswald",sans-serif;}
+.acc-b .inner .step .tx b{color:var(--navy);}
+.acc-b .inner .kv{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);}
+.acc-b .inner .kv .k{color:var(--navy);font-weight:700;}
+.acc-b .inner .kv .v{color:var(--orange);font-weight:700;text-align:right;}
+.acc-b .inner .note{background:#F1FAF8;border-left:3px solid var(--teal-soft);padding:8px 11px;border-radius:0 10px 10px 0;margin:8px 0;font-size:12px;}
+.qa-item{border-bottom:1px solid var(--line);padding:9px 0;}
+.qa-item .q{font-weight:700;color:var(--navy);font-size:12.5px;}
+.qa-item .a{color:var(--ink);font-size:12px;margin-top:3px;}
+
+/* ===== きろく ===== */
+.tabline{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;padding-bottom:2px;}
+.tabline button{white-space:nowrap;border:none;background:#fff;color:var(--ink-soft);font-weight:700;font-size:12px;padding:8px 14px;border-radius:20px;box-shadow:var(--shadow-sm);cursor:pointer;font-family:inherit;}
+.tabline button.on{background:linear-gradient(135deg,var(--navy),var(--navy-soft));color:#fff;}
+.stamp-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;}
+.stamp{aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;position:relative;}
+.stamp.got{background:linear-gradient(135deg,#FFF0E8,#FFE6D9);border:2px solid var(--orange-soft);box-shadow:0 3px 8px rgba(34,48,60,.12);animation:pop .5s ease;}
+.stamp.empty{background:#F5EEEA;border:2px dashed #E7D3C8;color:#E7D3C8;font-size:11px;}
+/* iOS15.4未満 aspect-ratio フォールバック */
+@supports not (aspect-ratio: 1){.stamp{height:0;padding-bottom:100%;position:relative;}.stamp>span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);}}
+@keyframes pop{0%{transform:scale(0);}70%{transform:scale(1.15);}100%{transform:scale(1);}}
+.badge-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.bdg{background:#fff;border-radius:16px;padding:13px;text-align:center;box-shadow:var(--shadow-sm);}
+.bdg .m{font-size:30px;}
+.bdg.lock{opacity:.42;filter:grayscale(.6);}
+.bdg .t{font-size:12px;font-weight:700;color:var(--navy);margin-top:4px;}
+.bdg .d{font-size:10px;color:var(--ink-soft);}
+
+/* ===== ボイス ===== */
+.voice-item{background:#fff;border-radius:18px;padding:14px;box-shadow:var(--shadow-sm);margin-bottom:11px;display:flex;gap:12px;align-items:center;}
+.voice-item .vp{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--orange-mid));display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;cursor:pointer;box-shadow:0 3px 10px rgba(255,106,60,.35);}
+.voice-item .vb{flex:1;min-width:0;}
+.voice-item .vb .vt{font-weight:700;color:var(--navy);font-size:13px;line-height:1.4;}
+.voice-item .vb .vw{height:16px;display:flex;align-items:center;gap:2px;margin-top:6px;}
+.voice-item .vb .vw i{width:3px;border-radius:2px;background:var(--orange-soft);height:35%;}
+.voice-item.playing .vb .vw i{animation:wv 1s ease-in-out infinite;}
+.voice-item .vb .vd{font-size:10px;color:var(--ink-soft);margin-top:3px;}
+.mindset{background:linear-gradient(135deg,#25333F,#31434F);color:#fff;border-radius:20px;padding:16px;box-shadow:var(--shadow-sm);margin-bottom:12px;}
+.mindset .q{font-size:14px;line-height:1.7;font-weight:600;}
+.mindset .by{font-size:11px;color:var(--orange-soft);font-weight:700;margin-top:8px;text-align:right;}
+
+/* ===== ボトムナビ（LINE風） ===== */
+.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;z-index:40;
+  background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-top:1px solid var(--line);
+  display:flex;padding:7px 4px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(34,48,60,.10);}
+.bnav button{flex:1;border:none;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;color:var(--ink-soft);font-family:inherit;padding:4px 2px;transition:.2s;position:relative;}
+.bnav button .bi{width:26px;height:26px;display:flex;align-items:center;justify-content:center;}
+.bnav button .bi svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;}
+.bnav button .bl{font-size:9.5px;font-weight:700;}
+.bnav button.on{color:var(--orange);}
+.bnav button.on .bi svg{fill:rgba(255,106,60,.13);}
+
+/* トースト・紙吹雪 */
+.toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%) translateY(20px);z-index:60;
+  background:linear-gradient(135deg,var(--navy),var(--navy-soft));color:#fff;padding:12px 20px;border-radius:30px;
+  font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(24,35,44,.3);opacity:0;transition:.4s;pointer-events:none;max-width:88%;text-align:center;}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+.confetti{position:fixed;top:-10px;z-index:70;font-size:16px;pointer-events:none;animation:fall linear forwards;}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg);opacity:.2;}}
+
+/* リッチメニュー風（サイト上部の切替） */
+.richmenu{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;background:var(--line);margin-bottom:14px;border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm);}
+.richmenu button{border:none;background:#fff;padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font-family:inherit;color:var(--navy);}
+.richmenu button .rm-i{font-size:19px;}
+.richmenu button .rm-t{font-size:10px;font-weight:700;}
+.richmenu button:active{background:var(--orange-bg);}
+
+/* 困った時 導線 */
+.help-link{text-align:center;margin:6px 0 2px;}
+.help-link a{font-size:11px;color:var(--navy-soft);text-decoration:underline;text-underline-offset:2px;}
+
+.foot{text-align:center;font-size:9.5px;color:var(--ink-soft);padding:6px 0 4px;}
+.foot .osw{font-size:15px;color:var(--gold);letter-spacing:.06em;}
+
+/* 緊急脱出（真っ白/真っ黒でも押せる） */
+#panic{position:fixed;right:10px;bottom:120px;z-index:2147483647;display:none;
+  background:#22303C;color:#fff;border:none;border-radius:24px;padding:9px 14px;font-size:11px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.35);font-family:inherit;}
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <!-- ===== ヘッダー ===== -->
+  <div class="topbar">
+    <div class="ava">KENGO</div>
+    <div class="tt">
+      <div class="nm">筧悟＠パーソナルトレーナー <span class="vf">✓</span></div>
+      <div class="sub">毎日のトレ＆ストレッチ｜あなた専属サポート</div>
+    </div>
+    <div class="badge">1日3分〜</div>
+  </div>
+
+  <div class="views">
+
+    <!-- ============ ① ホーム ============ -->
+    <section class="view on" id="v-home">
+      <div class="hero">
+        <div class="rd">KENGO<small>TRAINING</small></div>
+        <span class="nut">パーソナルトレーナー監修</span>
+        <h1>1日3分の積み重ねで<br><span class="ul">しなやかで疲れにくい体へ</span></h1>
+        <div class="ok3">きつくない・毎日続く・自宅でOK 💪</div>
+      </div>
+
+      <!-- トレーニング手帳 -->
+      <div class="passport">
+        <div class="stamp">TRAINING<br>PASSPORT</div>
+        <div class="ttl">トレーニング手帳</div>
+        <div class="nm">くみこ さん</div>
+        <div class="pp-row">
+          <div class="pp-box"><div class="k">連続トレ</div><div class="v orange"><span class="streak-flame">🔥</span><span id="pp-streak">9</span><small>日</small></div></div>
+          <div class="pp-box"><div class="k">今の体重</div><div class="v" id="pp-now">59.4<small>kg</small></div></div>
+          <div class="pp-box"><div class="k">今週の達成</div><div class="v teal"><span id="pp-week">4</span><small>/7</small></div></div>
+        </div>
+      </div>
+
+      <!-- 今日のひとこと（ボイス） -->
+      <div class="voice-card">
+        <div class="rava">悟</div>
+        <div class="bd">
+          <div class="lb">筧さんから 今日のひとこと 🎧</div>
+          <div class="msg" id="greet-msg">おはようございます！今日も無理なくいきましょう^_^ まずは肩甲骨まわりを30秒ほぐすだけでOKですよ✨</div>
+          <div class="mini-player" onclick="togglePlay(this)">
+            <div class="pbtn">▶</div>
+            <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="dur">0:42</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- クイックアクション -->
+      <div class="qa-grid">
+        <div class="qa big" onclick="go('report')">
+          <div class="ic">💪</div>
+          <div class="t">今日のトレを報告する</div>
+          <div class="s">筧さんがフィードバックします</div>
+        </div>
+        <div class="qa" onclick="openWeight()"><div class="ic">⚖️</div><div class="t">体重を記録</div><div class="s">朝いちに</div></div>
+        <div class="qa" onclick="go('method')"><div class="ic">📋</div><div class="t">今日のメニュー</div><div class="s">3分から</div></div>
+      </div>
+
+      <!-- 今日のチェック -->
+      <div class="card">
+        <div class="sec-ttl">今日のチェック <span class="ln"></span></div>
+        <div class="checks" id="daily-checks">
+          <div class="chk" data-c="stretch" onclick="toggleChk(this)"><span class="ci">✓</span>ストレッチ</div>
+          <div class="chk" data-c="taikan" onclick="toggleChk(this)"><span class="ci">✓</span>体幹</div>
+          <div class="chk" data-c="squat" onclick="toggleChk(this)"><span class="ci">✓</span>スクワット</div>
+          <div class="chk" data-c="walk" onclick="toggleChk(this)"><span class="ci">✓</span>10分歩く</div>
+          <div class="chk" data-c="water" onclick="toggleChk(this)"><span class="ci">✓</span>水分1.5L</div>
+          <div class="chk" data-c="sleep" onclick="toggleChk(this)"><span class="ci">✓</span>睡眠7h</div>
+        </div>
+        <div class="hint" id="chk-cheer" style="margin-top:10px;">💪 ひとつでも大丈夫です。できたらタップしてくださいね^_^</div>
+      </div>
+
+      <!-- ミニ体重グラフ -->
+      <div class="card">
+        <div class="sec-ttl">体重の変化 <span class="ln"></span><span style="font-size:10px;color:var(--ink-soft);font-weight:500;">目標 57.0kg</span></div>
+        <div class="graph-wrap" id="mini-graph"></div>
+      </div>
+
+      <div class="foot"><span class="osw">KENGO TRAINING</span><br>© KENGO パーソナルトレーニング（デモ）</div>
+    </section>
+
+    <!-- ============ ② トレ報告 ============ -->
+    <section class="view" id="v-report">
+      <div class="richmenu">
+        <button onclick="go('home')"><span class="rm-i">🏠</span><span class="rm-t">ホーム</span></button>
+        <button onclick="go('method')"><span class="rm-i">📋</span><span class="rm-t">メニュー</span></button>
+        <button onclick="go('voice')"><span class="rm-i">🎧</span><span class="rm-t">ボイス</span></button>
+      </div>
+
+      <div class="seg">
+        <button class="on" id="seg-b" onclick="setMode('b')">かんたん入力</button>
+        <button id="seg-a" onclick="setMode('a')">自由に書く</button>
+      </div>
+
+      <!-- Bパターン -->
+      <div class="card" id="form-b">
+        <div class="row2">
+          <div class="field"><label>日付</label><input type="text" id="f-date" value="今日"></div>
+          <div class="field"><label>体重 <span class="req">kg</span></label><input type="number" step="0.1" id="f-weight" placeholder="59.4"></div>
+        </div>
+
+        <div class="field">
+          <label>今日やったメニュー</label>
+          <div class="togchips" id="tog-menu">
+            <div class="tog" data-v="stretch" onclick="tog(this)">ストレッチ</div>
+            <div class="tog" data-v="taikan" onclick="tog(this)">体幹</div>
+            <div class="tog" data-v="squat" onclick="tog(this)">スクワット</div>
+            <div class="tog" data-v="ninoude" onclick="tog(this)">二の腕</div>
+            <div class="tog" data-v="senaka" onclick="tog(this)">背中</div>
+            <div class="tog" data-v="hip" onclick="tog(this)">ヒップ</div>
+            <div class="tog" data-v="walk" onclick="tog(this)">ウォーキング</div>
+            <div class="tog" data-v="shisei" onclick="tog(this)">姿勢改善</div>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field"><label>運動した時間（分）</label><input type="number" id="f-min" placeholder="10"></div>
+          <div class="field"><label>歩数（任意）</label><input type="number" id="f-steps" placeholder="6000"></div>
+        </div>
+
+        <div class="field">
+          <label>きつさ</label>
+          <div class="togchips" id="tog-hard">
+            <div class="tog" data-v="easy" onclick="togOne(this)">楽だった</div>
+            <div class="tog" data-v="good" onclick="togOne(this)">ちょうど良い</div>
+            <div class="tog" data-v="hard" onclick="togOne(this)">きつかった</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>今日の体の調子</label>
+          <div class="togchips" id="tog-cond">
+            <div class="tog tl" data-v="good" onclick="tog(this)">よく眠れた</div>
+            <div class="tog tl" data-v="kata" onclick="tog(this)">肩こり</div>
+            <div class="tog tl" data-v="koshi" onclick="tog(this)">腰が重い</div>
+            <div class="tog tl" data-v="mukumi" onclick="tog(this)">むくみ</div>
+            <div class="tog tl" data-v="tsukare" onclick="tog(this)">疲れ気味</div>
+          </div>
+        </div>
+
+        <div class="field"><label>今日頑張った事</label><input type="text" id="f-good" placeholder="朝いちに肩甲骨ストレッチできた"></div>
+        <div class="field"><label>質問・気になること（任意）</label><textarea id="f-q" placeholder="例）二の腕を引き締めたいです。おすすめありますか？"></textarea></div>
+
+        <button class="submit" onclick="submitReport()">💌 筧さんに報告する</button>
+        <div class="hint">※通常は当日中にフィードバックいたします（デモは即時）</div>
+      </div>
+
+      <!-- Aパターン -->
+      <div class="card" id="form-a" style="display:none;">
+        <div class="row2">
+          <div class="field"><label>体重 <span class="req">kg</span></label><input type="number" step="0.1" id="fa-weight" placeholder="59.4"></div>
+          <div class="field"><label>運動時間（分）</label><input type="number" id="fa-min" placeholder="10"></div>
+        </div>
+        <div class="field">
+          <label>今日やった運動（自由に書いてください）</label>
+          <textarea id="fa-text" placeholder="朝：肩甲骨ストレッチ 3分&#10;昼：デスクワークの合間にスクワット10回&#10;夜：体幹プランク30秒×2、二の腕のトレーニング&#10;今日は少し肩こりが気になりました"></textarea>
+        </div>
+        <button class="submit" onclick="submitReportA()">💌 筧さんに報告する</button>
+        <div class="hint">※自由記述でOK。やった種目・時間・体の調子がわかると、より詳しくフィードバックできます^_^</div>
+      </div>
+
+      <div class="fb-thread" id="fb-thread"></div>
+
+      <div class="help-link"><a href="#" onclick="helpMsg();return false;">うまく動かない・困った時は？</a></div>
+    </section>
+
+    <!-- ============ ③ メニュー ============ -->
+    <section class="view" id="v-method">
+      <div class="method-intro">
+        <div class="big">きつくない・毎日続く・自宅でOK<br>筧式トレーニング</div>
+        <div class="tags"><span>1日3分〜</span><span>器具なし</span><span>寝る前でも</span></div>
+      </div>
+
+      <!-- 3分ストレッチ -->
+      <div class="acc open" id="acc1">
+        <div class="acc-h" onclick="toggleAcc('acc1')"><div class="ic">🧘</div><div class="tt">まずはこれ｜3分リセットストレッチ</div><div class="min">約3分</div><div class="ar">▾</div></div>
+        <div class="acc-b"><div class="inner">
+          <div class="step"><div class="n">1</div><div class="tx"><b>肩甲骨まわし</b>：両手を肩に置き、肘で大きく円を描くように前後10回ずつ。肩こり・巻き肩に。</div></div>
+          <div class="step"><div class="n">2</div><div class="tx"><b>胸ひらき</b>：手を後ろで組み、胸を天井に向けて開く。20秒キープ。呼吸を止めない。</div></div>
+          <div class="step"><div class="n">3</div><div class="tx"><b>股関節ゆらし</b>：あぐらで座り、膝を軽く上下にパタパタ。むくみ・冷え対策に。</div></div>
+          <div class="note">朝でも寝る前でもOK。1日の中で「一番こわばっている時間」にやると効果的ですよ✨</div>
+        </div></div>
+      </div>
+
+      <!-- 二の腕・背中 -->
+      <div class="acc" id="acc2">
+        <div class="acc-h" onclick="toggleAcc('acc2')"><div class="ic">💪</div><div class="tt">二の腕・背中スッキリ</div><div class="min">約5分</div><div class="ar">▾</div></div>
+        <div class="acc-b"><div class="inner">
+          <div class="step"><div class="n">1</div><div class="tx"><b>タオル引き</b>：タオルを両手で持ち、頭の後ろへ下ろす→上げる 15回。二の腕の裏側に効きます。</div></div>
+          <div class="step"><div class="n">2</div><div class="tx"><b>肩甲骨よせ</b>：肘を後ろに引いて肩甲骨を10秒ギュッ。背中のハミ肉に。</div></div>
+          <div class="step"><div class="n">3</div><div class="tx"><b>壁プッシュ</b>：壁に手をついて腕立て 10回。負荷が軽く続けやすいです。</div></div>
+          <div class="note">二の腕は「振り袖の裏側」を意識して、ゆっくり効かせるのがコツ。回数より丁寧さが大事です😊</div>
+        </div></div>
+      </div>
+
+      <!-- 体幹・お腹 -->
+      <div class="acc" id="acc3">
+        <div class="acc-h" onclick="toggleAcc('acc3')"><div class="ic">🔥</div><div class="tt">体幹・お腹まわり</div><div class="min">約4分</div><div class="ar">▾</div></div>
+        <div class="acc-b"><div class="inner">
+          <div class="step"><div class="n">1</div><div class="tx"><b>プランク</b>：肘とつま先で体を一直線に 20〜30秒。腰が落ちないように。</div></div>
+          <div class="step"><div class="n">2</div><div class="tx"><b>ドローイン</b>：息を吐きながらお腹を凹ませ10秒キープ×5。座ったままOK。</div></div>
+          <div class="step"><div class="n">3</div><div class="tx"><b>膝上げ</b>：立ったまま膝を交互に高く上げる 左右20回。</div></div>
+          <div class="note">プランクは「秒数」より「腰が反らない・落ちない」フォームが最優先です。きつければ膝つきでOK✨</div>
+        </div></div>
+      </div>
+
+      <!-- 下半身・ヒップ -->
+      <div class="acc" id="acc4">
+        <div class="acc-h" onclick="toggleAcc('acc4')"><div class="ic">🍑</div><div class="tt">下半身・ヒップアップ</div><div class="min">約5分</div><div class="ar">▾</div></div>
+        <div class="acc-b"><div class="inner">
+          <div class="step"><div class="n">1</div><div class="tx"><b>スクワット</b>：足を肩幅、椅子に座るイメージで 15回×2。膝はつま先より前に出さない。</div></div>
+          <div class="step"><div class="n">2</div><div class="tx"><b>ヒップリフト</b>：仰向けで膝を立て、お尻を持ち上げて10秒×5。</div></div>
+          <div class="step"><div class="n">3</div><div class="tx"><b>かかと上げ</b>：立ったままかかとを上げ下げ 20回。ふくらはぎ・むくみに。</div></div>
+          <div class="note">下半身は体の中で一番大きい筋肉。ここを動かすと代謝が上がりやすく、痩せやすい体になりますよ💪</div>
+        </div></div>
+      </div>
+
+      <!-- 姿勢改善・肩こり -->
+      <div class="acc" id="acc5">
+        <div class="acc-h" onclick="toggleAcc('acc5')"><div class="ic">🪑</div><div class="tt">姿勢改善・肩こりケア</div><div class="min">約3分</div><div class="ar">▾</div></div>
+        <div class="acc-b"><div class="inner">
+          <ul>
+            <li>デスクワークは1時間に1回、肩をぐるっと回してリセット</li>
+            <li>あご引き：頭を後ろにスッと引いて5秒×5（スマホ首対策）</li>
+            <li>座る時は「坐骨で座る」。背もたれに預けすぎない</li>
+            <li>首の横伸ばし：頭を横に倒して20秒ずつ</li>
+          </ul>
+          <div class="note">姿勢が整うと、それだけで見た目が引き締まって見えます。トレーニングと同じくらい大事ですよ😊</div>
+        </div></div>
+      </div>
+
+      <!-- リカバリー -->
+      <div class="acc" id="acc6">
+        <div class="acc-h" onclick="toggleAcc('acc6')"><div class="ic">🛁</div><div class="tt">リカバリー（休養・整え）</div><div class="min">読むだけ</div><div class="ar">▾</div></div>
+        <div class="acc-b"><div class="inner">
+          <ul>
+            <li>湯船に10分：血流が上がり、疲れ・むくみが抜けやすくなります</li>
+            <li>睡眠7時間：筋肉と自律神経の回復に一番効くのが睡眠です</li>
+            <li>タンパク質：体重×1g前後を目安に（卵・魚・肉・大豆）</li>
+            <li>水分：体重×30cc。こまめに常温で</li>
+            <li>酸素カプセル・整体は「疲れが抜けにくい週」の頼れる味方です</li>
+          </ul>
+          <div class="note">頑張った分、しっかり休むのもトレーニングのうち。疲れている日は「休む勇気」も大事ですよ✨</div>
+        </div></div>
+      </div>
+
+      <!-- よくある質問 -->
+      <div class="acc" id="acc7">
+        <div class="acc-h" onclick="toggleAcc('acc7')"><div class="ic">💬</div><div class="tt">よくある質問</div><div class="min">Q&A</div><div class="ar">▾</div></div>
+        <div class="acc-b"><div class="inner">
+          <div class="qa-item"><div class="q">Q. 毎日やらないとダメですか？</div><div class="a">いいえ！週3〜4回でも十分効果があります。「ゼロの日を作らない」意識で、疲れた日はストレッチだけでもOKです😊</div></div>
+          <div class="qa-item"><div class="q">Q. 筋肉痛の日はどうする？</div><div class="a">その部位は休ませて、別の部位か軽いストレッチに。痛みが強い時は無理せずお休みしてくださいね</div></div>
+          <div class="qa-item"><div class="q">Q. 体重が減りません…</div><div class="a">筋トレ直後は水分で一時的に増えることもあります。1〜2週間の流れで見てください。見た目・服のサイズも大事な指標です✨</div></div>
+          <div class="qa-item"><div class="q">Q. いつやるのが効果的？</div><div class="a">続けやすい時間が一番です。朝は代謝アップ、夜はストレッチで睡眠の質UP。生活に合う時間でどうぞ</div></div>
+          <div class="qa-item"><div class="q">Q. 二の腕・背中を集中的にやりたい</div><div class="a">「二の腕・背中スッキリ」メニューを週3回。加えて姿勢改善をすると、後ろ姿がぐっと変わりますよ💪</div></div>
+        </div></div>
+      </div>
+
+      <div class="foot" style="padding-top:6px;"><span class="osw">KENGO METHOD</span></div>
+    </section>
+
+    <!-- ============ ④ きろく ============ -->
+    <section class="view" id="v-record">
+      <div class="tabline">
+        <button class="on" onclick="recTab(this,'r-graph')">体重グラフ</button>
+        <button onclick="recTab(this,'r-stamp')">トレスタンプ帳</button>
+        <button onclick="recTab(this,'r-badge')">バッジ</button>
+      </div>
+
+      <div id="r-graph">
+        <div class="card glow">
+          <div class="sec-ttl">体重の変化 <span class="ln"></span></div>
+          <div class="graph-wrap" id="big-graph"></div>
+          <div style="display:flex;justify-content:space-around;margin-top:12px;text-align:center;">
+            <div><div style="font-size:10px;color:var(--ink-soft);">スタート</div><div class="osw" style="font-size:20px;font-weight:700;color:var(--navy-soft);">62.0<small style="font-size:11px;">kg</small></div></div>
+            <div><div style="font-size:10px;color:var(--ink-soft);">現在</div><div class="osw" style="font-size:20px;font-weight:700;color:var(--orange);">59.4<small style="font-size:11px;">kg</small></div></div>
+            <div><div style="font-size:10px;color:var(--ink-soft);">目標</div><div class="osw" style="font-size:20px;font-weight:700;color:var(--navy);">57.0<small style="font-size:11px;">kg</small></div></div>
+          </div>
+        </div>
+        <div class="voice-card">
+          <div class="rava">悟</div>
+          <div class="bd"><div class="lb">筧さんより</div>
+          <div class="msg">2週間で−2.6kg、素晴らしいペースです✨ 数字だけでなく、姿勢や体の軽さも出てきているはず。無理なく、このまま一緒に続けていきましょう^_^</div></div>
+        </div>
+      </div>
+
+      <div id="r-stamp" style="display:none;">
+        <div class="card">
+          <div class="sec-ttl">トレスタンプ帳 <span class="ln"></span><span style="font-size:10px;color:var(--orange);font-weight:700;"><span id="stamp-count">9</span> / 30</span></div>
+          <div class="hint" style="margin-bottom:12px;">トレ報告をするたびにスタンプが1つ貯まります。30個で「継続マスター」🏅</div>
+          <div class="stamp-grid" id="stamp-grid"></div>
+        </div>
+      </div>
+
+      <div id="r-badge" style="display:none;">
+        <div class="badge-grid">
+          <div class="bdg"><div class="m">🔥</div><div class="t">7日連続トレ</div><div class="d">達成！</div></div>
+          <div class="bdg"><div class="m">🧘</div><div class="t">ストレッチ習慣</div><div class="d">10回クリア</div></div>
+          <div class="bdg"><div class="m">🍑</div><div class="t">スクワット名人</div><div class="d">100回突破</div></div>
+          <div class="bdg"><div class="m">🚶</div><div class="t">歩活マスター</div><div class="d">5日達成</div></div>
+          <div class="bdg lock"><div class="m">💪</div><div class="t">体幹の達人</div><div class="d">あと2回</div></div>
+          <div class="bdg lock"><div class="m">👑</div><div class="t">-3kg 達成</div><div class="d">あと0.4kg</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ⑤ ボイス ============ -->
+    <section class="view" id="v-voice">
+      <div class="method-intro" style="background:linear-gradient(150deg,#31434F,#25333F);">
+        <div class="eyebrow" style="letter-spacing:.1em;color:var(--orange-soft);">KENGO'S VOICE 🎧</div>
+        <div class="big" style="font-size:15px;margin-top:4px;">筧さんからのボイスメッセージ</div>
+      </div>
+
+      <div class="voice-item" onclick="playVoice(this)"><div class="vp">▶</div><div class="vb"><div class="vt">続く人・続かない人の決定的な違い</div><div class="vw"></div><div class="vd">2:38</div></div></div>
+      <div class="voice-item" onclick="playVoice(this)"><div class="vp">▶</div><div class="vb"><div class="vt">やる気に頼るとトレが続かない理由</div><div class="vw"></div><div class="vd">3:05</div></div></div>
+      <div class="voice-item" onclick="playVoice(this)"><div class="vp">▶</div><div class="vb"><div class="vt">忙しい人のための「ながらトレ」</div><div class="vw"></div><div class="vd">1:54</div></div></div>
+      <div class="voice-item" onclick="playVoice(this)"><div class="vp">▶</div><div class="vb"><div class="vt">体重が減らない時に見てほしい話</div><div class="vw"></div><div class="vd">2:47</div></div></div>
+
+      <div class="sec-ttl" style="margin-top:18px;">今日のマインドセット <span class="ln"></span></div>
+      <div class="mindset">
+        <div class="q">できる人とできない人の違いは、<br>才能じゃなくて「自分を信じる力」です。</div>
+        <div class="by">— 筧 悟</div>
+      </div>
+      <div class="mindset" style="background:linear-gradient(135deg,#31434F,#3E5563);">
+        <div class="q">今日の3分は、明日のラクな体につながっています。<br>小さく、でも止めない。それが一番の近道です。</div>
+        <div class="by">— 筧 悟</div>
+      </div>
+    </section>
+
+  </div><!-- /views -->
+
+  <!-- ===== ボトムナビ（LINE風） ===== -->
+  <nav class="bnav">
+    <button class="on" data-v="home" onclick="go('home')"><span class="bi"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span><span class="bl">ホーム</span></button>
+    <button data-v="report" onclick="go('report')"><span class="bi"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></span><span class="bl">トレ報告</span></button>
+    <button data-v="method" onclick="go('method')"><span class="bi"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v18H6a2 2 0 01-2-2z"/><path d="M9 3v18"/></svg></span><span class="bl">メニュー</span></button>
+    <button data-v="record" onclick="go('record')"><span class="bi"><svg viewBox="0 0 24 24"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span><span class="bl">きろく</span></button>
+    <button data-v="voice" onclick="go('voice')"><span class="bi"><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 013 3v6a3 3 0 01-6 0V5a3 3 0 013-3z"/><path d="M19 11a7 7 0 01-14 0"/><path d="M12 18v3"/></svg></span><span class="bl">ボイス</span></button>
+  </nav>
+
+</div>
+
+<div class="toast" id="toast"></div>
+<button id="panic" onclick="location.href=location.pathname">🔄 最初に戻す</button>
+
+<script>
+/* ================= STATE ================= */
+var S;
+try{
+  S = JSON.parse(localStorage.getItem('kengo')||'null');
+}catch(e){ S=null; }
+if(!S){
+  S = {streak:9, week:4, weight:59.4, checks:{}, stamps:9, weights:[62.0,61.6,61.3,60.9,60.7,60.2,59.8,59.4]};
+}
+function save(){try{localStorage.setItem('kengo',JSON.stringify(S));}catch(e){}}
+
+/* ================= NAV ================= */
+function go(v){
+  document.querySelectorAll('.view').forEach(function(el){el.classList.remove('on');});
+  var t=document.getElementById('v-'+v); if(t)t.classList.add('on');
+  document.querySelectorAll('.bnav button').forEach(function(b){b.classList.toggle('on', b.dataset.v===v);});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ================= TOAST / CONFETTI ================= */
+var tmo;
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(tmo);tmo=setTimeout(function(){t.classList.remove('on');},2600);}
+function confetti(){
+  var em=['💪','✨','🔥','⭐','🎉','🙌'];
+  for(var i=0;i<26;i++){
+    var c=document.createElement('div');c.className='confetti';c.textContent=em[i%em.length];
+    c.style.left=(Math.random()*100)+'%';c.style.animationDuration=(1.6+Math.random()*1.4)+'s';c.style.fontSize=(12+Math.random()*14)+'px';
+    document.body.appendChild(c);(function(el){setTimeout(function(){el.remove();},3200);})(c);
+  }
+}
+
+/* ================= HOME ================= */
+function togglePlay(el){el.classList.toggle('playing');el.querySelector('.pbtn').textContent=el.classList.contains('playing')?'❚❚':'▶';}
+function toggleChk(el){
+  el.classList.toggle('on');
+  var done=document.querySelectorAll('#daily-checks .chk.on').length;
+  var cheer=document.getElementById('chk-cheer');
+  if(done===0)cheer.textContent='💪 ひとつでも大丈夫です。できたらタップしてくださいね^_^';
+  else if(done<3)cheer.textContent='いいですね！その調子です😊';
+  else if(done<6)cheer.textContent='素晴らしいです！体が整ってきていますよ✨';
+  else{cheer.textContent='パーフェクトです！！さすがです、今日も最高の1日ですね🙌';confetti();toast('今日のチェック コンプリート！🔥');}
+}
+function openWeight(){
+  var w=prompt('今朝の体重を入力してください（kg）','59.2');
+  if(w&&!isNaN(w)){S.weight=parseFloat(w);S.weights.push(parseFloat(w));if(S.weights.length>10)S.weights.shift();save();drawGraph('mini-graph',110);drawGraph('big-graph',150);document.getElementById('pp-now').innerHTML=w+'<small>kg</small>';toast('体重を記録しました✨ ナイス習慣です！');}
+}
+
+/* ================= GRAPH ================= */
+function drawGraph(id,h){
+  var box=document.getElementById(id);if(!box)return;
+  var d=S.weights, w=box.clientWidth||360, pad=22, goal=57.0;
+  var min=Math.min.apply(null,d.concat([goal]))-.4, max=Math.max.apply(null,d)+.4, rng=max-min||1;
+  var x=function(i){return pad+i*((w-pad*2)/(d.length-1));};
+  var y=function(v){return pad+(1-(v-min)/rng)*(h-pad*2);};
+  var pts=d.map(function(v,i){return x(i)+','+y(v);}).join(' ');
+  var area=pad+','+(h-pad)+' '+pts+' '+x(d.length-1)+','+(h-pad);
+  var gy=y(goal);
+  var dots=d.map(function(v,i){return '<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+(i===d.length-1?4.5:2.8)+'" fill="'+(i===d.length-1?'#FF6A3C':'#fff')+'" stroke="#FF6A3C" stroke-width="2"/>';}).join('');
+  box.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" width="100%" height="'+h+'">'
+    +'<defs><linearGradient id="g'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC6A9" stop-opacity=".5"/><stop offset="1" stop-color="#FFC6A9" stop-opacity="0"/></linearGradient></defs>'
+    +'<line x1="'+pad+'" y1="'+gy+'" x2="'+(w-pad)+'" y2="'+gy+'" stroke="#12B5A3" stroke-width="1.4" stroke-dasharray="5 4"/>'
+    +'<polygon points="'+area+'" fill="url(#g'+id+')"/>'
+    +'<polyline points="'+pts+'" fill="none" stroke="#FF6A3C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
+    +dots
+    +'</svg><div class="goal-tag" style="top:'+(gy-16)+'px;">目標 57.0</div>';
+}
+
+/* ================= REPORT MODE ================= */
+function setMode(m){
+  document.getElementById('seg-a').classList.toggle('on',m==='a');
+  document.getElementById('seg-b').classList.toggle('on',m==='b');
+  document.getElementById('form-a').style.display=m==='a'?'block':'none';
+  document.getElementById('form-b').style.display=m==='b'?'block':'none';
+}
+function tog(el){el.classList.toggle('on');}
+function togOne(el){el.parentElement.querySelectorAll('.tog').forEach(function(t){if(t!==el)t.classList.remove('on');});el.classList.toggle('on');}
+
+/* ================= FEEDBACK ENGINE（筧さん口調） ================= */
+var OPEN=['ご報告ありがとうございます^_^','ご報告ありがとうございます✨','ご報告ありがとうございますっ！'];
+var CLOSE='引き続き一緒に頑張っていきましょう！無理はなさらずに😊';
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+var MENU_LABEL={stretch:'ストレッチ',taikan:'体幹',squat:'スクワット',ninoude:'二の腕',senaka:'背中',hip:'ヒップ',walk:'ウォーキング',shisei:'姿勢改善'};
+
+function buildFeedback(d){
+  // d:{name,weight,prevWeight,menu[],min,steps,hard,cond{good,kata,koshi,mukumi,tsukare},good,q}
+  var L=[];
+  L.push((d.name||'くみこ')+'さん、お疲れ様です！\n'+pick(OPEN));
+
+  // 体重コメント
+  if(d.weight){
+    if(d.prevWeight && d.weight < d.prevWeight){ L.push('\n体重、前回より減っていますね！努力の成果です、素晴らしいです✨✨'); }
+    else if(d.prevWeight && d.weight > d.prevWeight){ L.push('\n体重、大丈夫大丈夫です！筋トレ直後は筋肉のポンプアップや水分で一時的に増えることがあるので、脂肪ではないですよ😊 1〜2週間の流れで見ていきましょうね'); }
+    else { L.push('\n体重キープできていますね！継続できているのが一番大事です^_^'); }
+  }
+
+  L.push('\n＜今日のフィードバックです＞');
+
+  // メニュー
+  var menu=d.menu||[];
+  if(menu.length){
+    var names=menu.map(function(k){return MENU_LABEL[k]||k;});
+    L.push('\n今日は「'+names.join('・')+'」に取り組まれたんですね！ナイスです💪');
+    if(menu.indexOf('stretch')>=0) L.push('・ストレッチ→ 体をゆるめる時間、とても大事です。可動域が広がると他のトレも効きやすくなりますよ✨');
+    if(menu.indexOf('taikan')>=0) L.push('・体幹→ 腰が落ちない・反らないフォームを意識できると効果倍増です。きつければ膝つきでOK！');
+    if(menu.indexOf('squat')>=0) L.push('・スクワット→ 下半身は一番大きい筋肉。ここを動かすと代謝が上がって痩せやすくなります🍑');
+    if(menu.indexOf('ninoude')>=0) L.push('・二の腕→ 回数より「ゆっくり効かせる」のがコツ。振り袖の裏側を意識してみてくださいね');
+    if(menu.indexOf('senaka')>=0) L.push('・背中→ 肩甲骨をしっかり寄せられると、後ろ姿がぐっと引き締まってきますよ✨');
+    if(menu.indexOf('hip')>=0) L.push('・ヒップ→ お尻を10秒ギュッと締める意識を。ヒップラインが上がってきます🍑');
+    if(menu.indexOf('walk')>=0) L.push('・ウォーキング→ 有酸素は脂肪燃焼に効果的です。歩くだけでも立派なトレーニングですよ🚶');
+    if(menu.indexOf('shisei')>=0) L.push('・姿勢改善→ これだけで見た目が引き締まって見えます。トレと同じくらい大事です😊');
+  }else{
+    L.push('\n今日は少しお休みモードでしょうか。それも全然OKです！休むのもトレーニングのうちですよ😊 明日また肩甲骨まわしからいきましょう✨');
+  }
+
+  // 時間
+  var mn=parseInt(d.min||0);
+  if(mn>=20) L.push('\n※'+mn+'分もしっかり動けましたね！素晴らしいです。頑張りすぎて疲れが残る時は、翌日は軽めに調整しましょう');
+  else if(mn>=5) L.push('\n※'+mn+'分、いいペースです！この「毎日ちょっと」が一番続くし、一番結果が出ますよ✨');
+  else if(mn>0) L.push('\n※短い時間でも、やった事に意味があります。ゼロの日を作らない、その意識が最高です💪');
+
+  // 歩数
+  if(d.steps){
+    var st=parseInt(d.steps);
+    if(st>=8000) L.push('※'+st.toLocaleString()+'歩、よく歩かれました！有酸素バッチリです🚶✨');
+    else if(st>=4000) L.push('※'+st.toLocaleString()+'歩、いい感じです。あと少しで理想の8,000歩ですね😊');
+  }
+
+  // きつさ
+  if(d.hard==='hard') L.push('\n「きつかった」との事、よく頑張られました！ただ無理は禁物なので、次回は少し回数を減らすか、フォーム重視でいきましょうね');
+  else if(d.hard==='easy') L.push('\n「楽だった」なら、少しだけ回数やキープ時間を増やしてみましょう。負荷を少しずつ上げると、体はもっと応えてくれますよ✨');
+  else if(d.hard==='good') L.push('\n「ちょうど良い」が理想の強度です！この感覚をキープしていきましょう👍');
+
+  // 体の調子
+  var c=d.cond||{};
+  var care=[];
+  if(c.kata) care.push('肩こり→ 肩甲骨まわしと胸ひらきストレッチがおすすめ。1時間に1回リセットを');
+  if(c.koshi) care.push('腰が重い→ 股関節ゆらしとドローインで。痛みが強い時はトレはお休みしてくださいね');
+  if(c.mukumi) care.push('むくみ→ かかと上げと湯船10分、水分を常温でこまめに。夜のふくらはぎマッサージも◎');
+  if(c.tsukare) care.push('疲れ気味→ 今日は休養優先でOK。睡眠7時間としっかり栄養を。頑張った分、休むのも大事です');
+  if(care.length) L.push('\n＜体のケア＞\n・'+care.join('\n・'));
+  if(c.good) L.push('\n※よく眠れたとの事、最高です！睡眠は回復の一番の味方。良い状態でトレできていますね✨');
+
+  // 頑張った事
+  if(d.good) L.push('\n「'+d.good+'」\n→ 最高です！！その一歩の積み重ねが、必ず体を変えますよ🙌');
+
+  // 質問対応
+  if(d.q){
+    var ans='';
+    if(/二の腕|振り袖|腕/.test(d.q)) ans='二の腕は「タオル引き」と「壁プッシュ」を週3回がおすすめ。裏側をゆっくり効かせるのがコツです。姿勢改善もセットにすると効果的ですよ💪';
+    else if(/背中|後ろ姿|はみ肉|ハミ肉/.test(d.q)) ans='背中は肩甲骨よせを中心に。肩甲骨をしっかり動かすと後ろ姿が変わります。デスクワークの合間にもぜひ✨';
+    else if(/お腹|腹|ぽっこり|くびれ/.test(d.q)) ans='お腹はプランクとドローインが効果的。ドローインは座ったままでもできるので、気づいた時にお腹を凹ませる癖をつけてみてください😊';
+    else if(/お尻|ヒップ|下半身|脚|太もも/.test(d.q)) ans='下半身はスクワットとヒップリフトを。大きい筋肉なので、ここを動かすと痩せやすい体になりますよ🍑';
+    else if(/痩せ|体重|減ら|落ち/.test(d.q)) ans='体重は1〜2週間の流れで見てくださいね。筋トレ＋歩く＋睡眠＋タンパク質、この4つが揃うと自然に変わってきます。焦らずいきましょう✨';
+    else if(/きつ|しんど|続か|やる気|モチベ/.test(d.q)) ans='やる気に頼らず「3分だけやる」と決めるのがコツです。ハードルを下げて、ゼロの日を作らないこと。それが続く人の共通点ですよ😊';
+    else if(/肩こり|首|凝/.test(d.q)) ans='肩甲骨まわしと胸ひらきを1日数回。あご引きストレッチもスマホ首に効きます。1時間に1回のリセットを習慣にしてみてください';
+    else ans='ご質問ありがとうございます！無理なくできることから、一緒に整えていきましょうね。気になる事はいつでも聞いてくださいませ😊';
+    L.push('\n＜ご質問について＞\n'+d.q+'\n→ '+ans);
+  }
+
+  L.push('\n'+CLOSE);
+  return L.join('\n');
+}
+
+/* Aパターン：自由記述をゆるくパース */
+function buildFeedbackA(txt,weight,prev,min){
+  var has=function(re){return re.test(txt);};
+  var menu=[];
+  if(has(/ストレッチ|伸ば|ほぐ|肩甲骨/))menu.push('stretch');
+  if(has(/体幹|プランク|ドローイン|腹筋|お腹/))menu.push('taikan');
+  if(has(/スクワット/))menu.push('squat');
+  if(has(/二の腕|腕/))menu.push('ninoude');
+  if(has(/背中/))menu.push('senaka');
+  if(has(/ヒップ|お尻|尻/))menu.push('hip');
+  if(has(/歩|ウォーキング|散歩|ランニング|走/))menu.push('walk');
+  if(has(/姿勢/))menu.push('shisei');
+  var cond={
+    good:has(/よく眠れ|ぐっすり|睡眠バッチリ/),
+    kata:has(/肩こり|肩が|首/),
+    koshi:has(/腰/),
+    mukumi:has(/むくみ|浮腫/),
+    tsukare:has(/疲れ|だるい|しんどい/)
+  };
+  return buildFeedback({
+    name:'くみこ', weight:weight, prevWeight:prev,
+    menu:menu, min:min, steps:'',
+    hard: has(/きつ|しんど|ハード/)?'hard':(has(/楽|余裕|軽/)?'easy':''),
+    cond:cond,
+    good: has(/できた|やれた|続け|達成/)?'今日も体を動かせた':'',
+    q:''
+  });
+}
+
+/* 送信 → タイピング → バブル表示 */
+function renderFeedback(userText, fbText){
+  var th=document.getElementById('fb-thread');
+  th.innerHTML='';
+  var me=document.createElement('div');me.className='bubble-me';me.textContent=userText;th.appendChild(me);
+  var row=document.createElement('div');row.className='fb-row';
+  row.innerHTML='<div class="rava">悟</div><div class="fb-bubble"><div class="typing"><i></i><i></i><i></i></div></div>';
+  th.appendChild(row);
+  th.scrollIntoView({behavior:'smooth'});
+  setTimeout(function(){
+    var styled=fbText
+      .replace(/(素晴らしいです|ナイスです|さすがです|最高です！！|パーフェクトです)/g,'<span class="hl">$1</span>')
+      .replace(/(・ストレッチ→|・体幹→|・スクワット→|・二の腕→|・背中→|・ヒップ→|・ウォーキング→|・姿勢改善→)/g,'<span class="mv">$1</span>');
+    row.querySelector('.fb-bubble').innerHTML=styled;
+    th.scrollIntoView({behavior:'smooth'});
+    afterReport();
+  },1400);
+}
+function afterReport(){
+  S.streak++; S.stamps=Math.min(30,S.stamps+1); save();
+  document.getElementById('pp-streak').textContent=S.streak;
+  var sc=document.getElementById('stamp-count'); if(sc)sc.textContent=S.stamps;
+  renderStamps();
+  confetti();
+  toast('トレスタンプGET！🔥 連続'+S.streak+'日目です✨');
+}
+function submitReport(){
+  var menu=[];document.querySelectorAll('#tog-menu .tog.on').forEach(function(t){menu.push(t.dataset.v);});
+  var hardEl=document.querySelector('#tog-hard .tog.on');
+  var cond={};document.querySelectorAll('#tog-cond .tog.on').forEach(function(t){cond[t.dataset.v]=true;});
+  var d={
+    name:'くみこ',
+    weight:parseFloat(document.getElementById('f-weight').value)||null,
+    prevWeight:S.weight,
+    menu:menu,
+    min:document.getElementById('f-min').value,
+    steps:document.getElementById('f-steps').value,
+    hard: hardEl?hardEl.dataset.v:'',
+    cond:cond,
+    good:document.getElementById('f-good').value,
+    q:document.getElementById('f-q').value
+  };
+  if(d.weight){S.weight=d.weight;S.weights.push(d.weight);if(S.weights.length>10)S.weights.shift();document.getElementById('pp-now').innerHTML=d.weight+'<small>kg</small>';drawGraph('mini-graph',110);drawGraph('big-graph',150);}
+  // ユーザー報告サマリ
+  var us=[];
+  if(d.weight)us.push('体重 '+d.weight+'kg');
+  if(menu.length)us.push('メニュー：'+menu.map(function(k){return MENU_LABEL[k]||k;}).join('・'));
+  if(d.min)us.push('時間 '+d.min+'分');
+  if(d.steps)us.push('歩数 '+d.steps+'歩');
+  if(d.hard)us.push('きつさ：'+({easy:'楽だった',good:'ちょうど良い',hard:'きつかった'}[d.hard]||''));
+  if(d.good)us.push('頑張った事：'+d.good);
+  if(d.q)us.push('質問：'+d.q);
+  renderFeedback(us.join('\n')||'（報告）', buildFeedback(d));
+}
+function submitReportA(){
+  var txt=document.getElementById('fa-text').value.trim();
+  if(!txt){toast('今日やった運動を入力してくださいね😊');return;}
+  var w=parseFloat(document.getElementById('fa-weight').value)||null;
+  var mn=document.getElementById('fa-min').value;
+  var prev=S.weight;
+  if(w){S.weight=w;S.weights.push(w);if(S.weights.length>10)S.weights.shift();document.getElementById('pp-now').innerHTML=w+'<small>kg</small>';drawGraph('mini-graph',110);drawGraph('big-graph',150);}
+  renderFeedback((w?'体重 '+w+'kg\n':'')+(mn?'時間 '+mn+'分\n':'')+txt, buildFeedbackA(txt,w,prev,mn));
+}
+
+/* ================= METHOD ================= */
+function toggleAcc(id){document.getElementById(id).classList.toggle('open');}
+
+/* ================= RECORD ================= */
+function recTab(btn,id){
+  btn.parentElement.querySelectorAll('button').forEach(function(b){b.classList.remove('on');});btn.classList.add('on');
+  ['r-graph','r-stamp','r-badge'].forEach(function(x){document.getElementById(x).style.display=x===id?'block':'none';});
+  if(id==='r-graph')drawGraph('big-graph',150);
+}
+function renderStamps(){
+  var g=document.getElementById('stamp-grid');if(!g)return;
+  var icons=['💪','🔥','🧘','✨','🍑','⭐','🚶','🙌','🏋️','💯'];
+  var h='';
+  for(var i=0;i<30;i++){
+    if(i<S.stamps) h+='<div class="stamp got"><span>'+icons[i%icons.length]+'</span></div>';
+    else h+='<div class="stamp empty"><span>'+(i+1)+'</span></div>';
+  }
+  g.innerHTML=h;
+}
+
+/* ================= VOICE ================= */
+function playVoice(el){
+  document.querySelectorAll('.voice-item').forEach(function(v){if(v!==el){v.classList.remove('playing');v.querySelector('.vp').textContent='▶';}});
+  el.classList.toggle('playing');
+  el.querySelector('.vp').textContent=el.classList.contains('playing')?'❚❚':'▶';
+}
+function buildWaves(){
+  document.querySelectorAll('.voice-item .vw,.voice-card .wave').forEach(function(w){
+    if(w.children.length)return;var h='';for(var i=0;i<28;i++)h+='<i style="height:'+(20+Math.random()*70)+'%"></i>';w.innerHTML=h;
+  });
+}
+
+/* ================= 困った時 ================= */
+function helpMsg(){
+  toast('画面が変な時は「最初に戻す」ボタンをタップ、または筧さん専用LINEにご連絡くださいね😊');
+  document.getElementById('panic').style.display='block';
+}
+
+/* ================= 時間帯あいさつ ================= */
+function setGreet(){
+  var h=(new Date()).getHours();var m;
+  if(h<10)m='おはようございます！今日も無理なくいきましょう^_^ まずは肩甲骨まわりを30秒ほぐすだけでOKですよ✨';
+  else if(h<15)m='こんにちは！お仕事の合間に、椅子でスクワット10回だけでも立派なトレです😊 少しずつ動かしていきましょう';
+  else if(h<19)m='お疲れ様です✨ 夕方は体がほぐれやすい時間。3分ストレッチで1日の疲れをリセットしましょう^_^';
+  else m='こんばんは！今日も一日おつかれさまでした🙌 寝る前のストレッチは睡眠の質もUPしますよ。無理せずいきましょうね';
+  var el=document.getElementById('greet-msg'); if(el)el.textContent=m;
+}
+
+/* ================= INIT ================= */
+window.addEventListener('load',function(){
+  try{
+    document.getElementById('pp-streak').textContent=S.streak;
+    document.getElementById('pp-now').innerHTML=S.weight+'<small>kg</small>';
+    var pw=document.getElementById('pp-week'); if(pw)pw.textContent=S.week;
+    var sc=document.getElementById('stamp-count'); if(sc)sc.textContent=S.stamps;
+    drawGraph('mini-graph',110);drawGraph('big-graph',150);
+    renderStamps();buildWaves();setGreet();
+    var h=location.hash.replace('#','');if(['home','report','method','record','voice'].indexOf(h)>=0)go(h);
+  }catch(e){
+    // 何かあっても真っ白/真っ黒にしない：脱出ボタンを出す
+    document.getElementById('panic').style.display='block';
+    console.error(e);
+  }
+});
+window.addEventListener('resize',function(){drawGraph('mini-graph',110);drawGraph('big-graph',150);});
+</script>
+</body>
+</html>
